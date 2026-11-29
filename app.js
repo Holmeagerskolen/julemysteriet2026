@@ -13,11 +13,48 @@ const puzzleDialog = document.querySelector('#puzzle-dialog');
 const enlargedImage = document.querySelector('#enlarged-puzzle');
 const enlargedTitle = document.querySelector('#enlarged-title');
 const enlargedDownload = document.querySelector('#enlarged-download');
+const galleryPosition = document.querySelector('#gallery-position');
+const galleryPrev = document.querySelector('#gallery-prev');
+const galleryNext = document.querySelector('#gallery-next');
+let galleryImages = [];
+let galleryIndex = 0;
+let galleryNumber;
+let galleryRequest = 0;
+
+async function showSlide(index) {
+  const request = ++galleryRequest;
+  galleryIndex = index;
+  galleryPrev.disabled = index === 0;
+  galleryNext.disabled = index === galleryImages.length - 1;
+  enlargedImage.removeAttribute('src');
+  enlargedImage.alt = '';
+  enlargedDownload.hidden = true;
+  const label = (index + 1) + ' af ' + galleryImages.length;
+  galleryPosition.textContent = label;
+  try {
+    const url = await imageUrl(galleryImages[index]);
+    if (request !== galleryRequest || !puzzleDialog.open) return;
+    enlargedImage.src = url;
+    enlargedImage.alt = 'Gåde ' + galleryNumber + ', billede ' + (index + 1);
+    enlargedDownload.href = url;
+    enlargedDownload.download = 'gaade-' + galleryNumber + '-' + (index + 1) + '.png';
+    enlargedDownload.hidden = false;
+  } catch {
+    if (request === galleryRequest) galleryPosition.textContent = label + ' · Billedet kunne ikke hentes.';
+  }
+}
+
+galleryPrev.addEventListener('click', () => showSlide(galleryIndex - 1));
+galleryNext.addEventListener('click', () => showSlide(galleryIndex + 1));
+puzzleDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' && !galleryPrev.disabled) showSlide(galleryIndex - 1);
+  if (event.key === 'ArrowRight' && !galleryNext.disabled) showSlide(galleryIndex + 1);
+});
 let nextCalendarUpdate;
 
 async function load() {
   const request = ++calendarRequest;
-  const {data, error} = await client.rpc('public_puzzles');
+  const {data, error} = await client.rpc('public_puzzle_gallery');
   if (request !== calendarRequest) return;
   if (error) {
     grid.textContent = 'Gåderne kunne ikke indlæses. Prøv igen senere.';
@@ -55,8 +92,8 @@ async function load() {
       gift.textContent = '🎁';
       gift.setAttribute('aria-hidden', 'true');
       card.append(gift);
-    } else if (puzzle.puzzle_path) {
-      card.append(puzzlePreview(puzzle.puzzle_path, number));
+    } else if (puzzle.puzzle_paths?.length) {
+      card.append(puzzlePreview(puzzle.puzzle_paths, number));
     }
 
     const date = document.createElement('strong');
@@ -85,7 +122,12 @@ async function load() {
 
     if (puzzle) {
       if (hasOpened && puzzle.puzzle_path) {
-        card.append(imageDownload(puzzle.puzzle_path, 'gaade-' + number + '.png', 'Download gåden'));
+        const multiple = puzzle.puzzle_paths.length > 1;
+        puzzle.puzzle_paths.forEach((path, index) => {
+          const suffix = multiple ? '-' + (index + 1) : '';
+          const label = multiple ? 'Download billede ' + (index + 1) : 'Download gåden';
+          card.append(imageDownload(path, 'gaade-' + number + suffix + '.png', label));
+        });
       }
       if (hasOpened && !isOpen && puzzle.solution_path) {
         card.append(imageDownload(puzzle.solution_path, 'loesning-' + number + '.png', 'Download løsningen'));
@@ -138,7 +180,7 @@ function imageDownload(path, filename, label) {
   return link;
 }
 
-function puzzlePreview(path, number) {
+function puzzlePreview(paths, number) {
   const preview = document.createElement('button');
   preview.type = 'button';
   preview.className = 'puzzle-preview';
@@ -147,7 +189,7 @@ function puzzlePreview(path, number) {
   const thumbnail = document.createElement('img');
   thumbnail.alt = '';
   preview.append(thumbnail);
-  imageUrl(path).then(url => {
+  imageUrl(paths[0]).then(url => {
     thumbnail.src = url;
     preview.hidden = false;
   }).catch(() => {
@@ -155,11 +197,10 @@ function puzzlePreview(path, number) {
   });
   preview.addEventListener('click', () => {
     enlargedTitle.textContent = 'Gåde ' + number;
-    enlargedImage.src = thumbnail.src;
-    enlargedImage.alt = 'Gåde ' + number;
-    enlargedDownload.href = thumbnail.src;
-    enlargedDownload.download = 'gaade-' + number + '.png';
+    galleryNumber = number;
+    galleryImages = paths;
     puzzleDialog.showModal();
+    showSlide(0);
   });
   return preview;
 }

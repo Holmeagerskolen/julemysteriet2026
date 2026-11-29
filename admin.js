@@ -8,6 +8,32 @@ const form = document.querySelector('#puzzle-form'), select = document.querySele
 const logout = document.querySelector('#logout');
 const bonusField = document.querySelector('#bonus-field');
 let puzzles = [];
+let selectedImages = [];
+const imageOrder = document.querySelector('#puzzle-image-order');
+
+function renderImageOrder() {
+ imageOrder.replaceChildren();
+ selectedImages.forEach((file, index) => {
+  const item = document.createElement('li');
+  item.textContent = file.name + ' ';
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.textContent = 'Flyt op';
+  up.setAttribute('aria-label', 'Flyt ' + file.name + ' op');
+  up.disabled = index === 0;
+  up.addEventListener('click', () => {
+   [selectedImages[index - 1], selectedImages[index]] = [selectedImages[index], selectedImages[index - 1]];
+   renderImageOrder();
+  });
+  item.append(up);
+  imageOrder.append(item);
+ });
+}
+
+form.elements.puzzle.addEventListener('change', () => {
+ selectedImages = Array.from(form.elements.puzzle.files);
+ renderImageOrder();
+});
 const say = text => { message.textContent = text; };
 const answerLines = value => value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 for (let n = 1; n <= 8; n++) select.add(new Option(`Gåde ${n}`, n));
@@ -32,6 +58,10 @@ function fill() {
  bonusField.hidden = n !== 2;
  form.elements.bonus_answer.value = n === 2 ? (p?.bonus_answer ?? []).join('\n') : '';
  form.elements.puzzle.value = ''; form.elements.solution.value = '';
+ selectedImages = [];
+ renderImageOrder();
+ const count = p?.puzzle_path === p?.puzzle_paths?.[0] ? (p?.puzzle_paths?.length ?? 0) : Number(Boolean(p?.puzzle_path));
+ document.querySelector('#saved-image-count').textContent = count ? count + ' gemte gådebilleder' : '';
 }
 async function showEntries({id, rpc, empty, label, action, confirm, remove, argument, refresh, details}, message = '') {
  const list = document.querySelector('#admin-' + id);
@@ -165,7 +195,28 @@ form.addEventListener('submit', async e => {
   if (row.bonus_answer?.some(answer => answer.length > 100)) throw new Error('Hver bonusvariant må højst være 100 tegn.');
   if (!row.answers.length) throw new Error('Skriv mindst ét facitord.');
   if (row.answers.some(answer => /\s/.test(answer))) throw new Error('Hvert facit skal være ét ord.');
-  for (const [field,column] of [['puzzle','puzzle_path'],['solution','solution_path']]) { const file=form.elements[field].files[0]; if (!file) continue; if(file.type !== 'image/png' || file.size > 10485760) throw new Error('Vælg en PNG-fil på højst 10 MB.'); const path=`${n}/${field}-${crypto.randomUUID()}.png`; const {error}=await client.storage.from('puzzle-images').upload(path,file,{contentType:'image/png'}); if(error) throw new Error('Billedet kunne ikke uploades. Kontrollér, at du stadig er logget ind som administrator. Supabase: ' + error.message); row[column]=path; }
+  const solution = form.elements.solution.files[0];
+  const files = [...selectedImages, ...(solution ? [solution] : [])];
+  if (files.some(file => file.type !== 'image/png' || file.size > 10485760)) {
+   throw new Error('Vælg PNG-filer på højst 10 MB pr. billede.');
+  }
+  const newPaths = [];
+  for (const file of selectedImages) {
+   const path = n + '/puzzle-' + crypto.randomUUID() + '.png';
+   const {error} = await client.storage.from('puzzle-images').upload(path, file, {contentType: 'image/png'});
+   if (error) throw error;
+   newPaths.push(path);
+  }
+  if (newPaths.length) {
+   row.puzzle_paths = newPaths;
+   row.puzzle_path = newPaths[0];
+  }
+  if (solution) {
+   const path = n + '/solution-' + crypto.randomUUID() + '.png';
+   const {error} = await client.storage.from('puzzle-images').upload(path, solution, {contentType: 'image/png'});
+   if (error) throw error;
+   row.solution_path = path;
+  }
   const {error}=await client.from('puzzles').upsert(row); if(error) throw error;
   const result=await client.from('puzzles').select('*').order('number'); if(result.error) throw result.error; puzzles=result.data; fill(); say(`Gåde ${n} er gemt.`);
  } catch(err) { say('Kunne ikke gemme: '+err.message); }
