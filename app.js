@@ -4,6 +4,8 @@ import { displayTeamName } from './team-name.js';
 import { defaultPuzzlePoints } from './puzzle-points.js';
 const client=createClient(url,key);
 const grid=document.querySelector('#puzzle-grid');
+const previewRequested = new URLSearchParams(window.location.search).get('preview') === '1';
+const previewStatus = document.querySelector('#preview-status');
 const dates = ['2026-11-30', '2026-12-03', '2026-12-07', '2026-12-10',
   '2026-12-14', '2026-12-17', '2026-12-21', '2026-12-24'];
 let activeTeam = null;
@@ -49,8 +51,21 @@ let nextCalendarUpdate;
 
 async function load() {
   const request = ++calendarRequest;
-  const {data, error} = await client.rpc('public_puzzle_gallery');
+  let preview = false;
+  if (previewRequested) {
+    const {data: isAdmin} = await client.rpc('is_admin');
+    preview = isAdmin === true;
+  }
+  const {data, error} = preview
+    ? await client.from('puzzles').select('number,opens_at,closes_at,points,puzzle_path,puzzle_paths')
+    : await client.rpc('public_puzzle_gallery');
   if (request !== calendarRequest) return;
+  previewStatus.hidden = !previewRequested;
+  if (previewRequested) {
+    previewStatus.textContent = preview
+      ? 'Administratorvisning · Gemte gåder vises som åbne. Der kan ikke indsendes svar her.'
+      : 'Forhåndsvisningen kræver, at du er logget ind som administrator.';
+  }
   if (error) {
     grid.textContent = 'Gåderne kunne ikke indlæses. Prøv igen senere.';
     return;
@@ -61,7 +76,7 @@ async function load() {
   const nextChange = Math.min(...data.flatMap(puzzle => [
     Date.parse(puzzle.opens_at), Date.parse(puzzle.closes_at),
   ]).filter(time => time > now));
-  if (Number.isFinite(nextChange)) {
+  if (!preview && Number.isFinite(nextChange)) {
     nextCalendarUpdate = setTimeout(load, Math.min(nextChange - now + 1000, 2147483647));
   }
 
@@ -71,8 +86,8 @@ async function load() {
   });
   for (let number = 1; number <= dates.length; number++) {
     const puzzle = data.find(row => row.number === number);
-    const hasOpened = puzzle && now >= Date.parse(puzzle.opens_at);
-    const isOpen = hasOpened && now < Date.parse(puzzle.closes_at);
+    const hasOpened = puzzle && (preview || now >= Date.parse(puzzle.opens_at));
+    const isOpen = hasOpened && (preview || now < Date.parse(puzzle.closes_at));
     const card = document.createElement('article');
     card.className = 'puzzle-card';
 
@@ -87,8 +102,11 @@ async function load() {
       gift.textContent = '🎁';
       gift.setAttribute('aria-hidden', 'true');
       card.append(gift);
-    } else if (puzzle.puzzle_paths?.length) {
-      card.append(puzzlePreview(puzzle.puzzle_paths, number));
+    } else if (puzzle.puzzle_path) {
+      const paths = puzzle.puzzle_paths?.[0] === puzzle.puzzle_path
+        ? puzzle.puzzle_paths
+        : [puzzle.puzzle_path];
+      card.append(puzzlePreview(paths, number));
     }
 
     const date = document.createElement('strong');
@@ -119,7 +137,9 @@ async function load() {
       if (hasOpened && !isOpen && puzzle.solution_path) {
         card.append(imageDownload(puzzle.solution_path, 'loesning-' + number + '.png', 'Download løsningen'));
       }
-      if (activeTeam) {
+      if (preview) {
+        card.append(answerForm(number, null, true));
+      } else if (activeTeam) {
         const bonus = number === 2 && hasOpened ? document.createElement('div') : null;
         if (isOpen) card.append(answerForm(number, bonus));
         if (bonus) {
@@ -247,6 +267,10 @@ async function loadBoard() {
 }
 
 async function showSession(session) {
+  if (previewRequested && !session) {
+    if (puzzleDialog.open) puzzleDialog.close();
+    grid.replaceChildren();
+  }
   const request = ++sessionRequest;
   const result = session ? await client.rpc('my_team_roster') : {};
   if (request !== sessionRequest) return;
@@ -373,10 +397,15 @@ async function signOut() {
 logout.addEventListener('click', signOut);
 headerLogout.addEventListener('click', signOut);
 
-function answerForm(number, bonus) {
+function answerForm(number, bonus, preview = false) {
   const form = document.createElement('form');
   form.className = 'answer-form';
   form.innerHTML = '<label>Jeres svar<input name="guess" required></label><button class="button button-green">Send svar</button><p role="status"></p>';
+  if (preview) {
+    form.querySelector('input').disabled = true;
+    form.querySelector('button').disabled = true;
+    return form;
+  }
   handleForm(form, async () => {
     const {data, error} = await client.rpc('submit_answer', {
       p_number: number, guess: form.guess.value.trim(),
