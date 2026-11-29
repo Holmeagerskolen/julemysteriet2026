@@ -12,7 +12,6 @@ const imageUrls = new Map();
 const puzzleDialog = document.querySelector('#puzzle-dialog');
 const enlargedImage = document.querySelector('#enlarged-puzzle');
 const enlargedTitle = document.querySelector('#enlarged-title');
-const enlargedDownload = document.querySelector('#enlarged-download');
 const galleryPosition = document.querySelector('#gallery-position');
 const galleryPrev = document.querySelector('#gallery-prev');
 const galleryNext = document.querySelector('#gallery-next');
@@ -28,7 +27,6 @@ async function showSlide(index) {
   galleryNext.disabled = index === galleryImages.length - 1;
   enlargedImage.removeAttribute('src');
   enlargedImage.alt = '';
-  enlargedDownload.hidden = true;
   const label = (index + 1) + ' af ' + galleryImages.length;
   galleryPosition.textContent = label;
   try {
@@ -36,9 +34,6 @@ async function showSlide(index) {
     if (request !== galleryRequest || !puzzleDialog.open) return;
     enlargedImage.src = url;
     enlargedImage.alt = 'Gåde ' + galleryNumber + ', billede ' + (index + 1);
-    enlargedDownload.href = url;
-    enlargedDownload.download = 'gaade-' + galleryNumber + '-' + (index + 1) + '.png';
-    enlargedDownload.hidden = false;
   } catch {
     if (request === galleryRequest) galleryPosition.textContent = label + ' · Billedet kunne ikke hentes.';
   }
@@ -121,14 +116,6 @@ async function load() {
     }
 
     if (puzzle) {
-      if (hasOpened && puzzle.puzzle_path) {
-        const multiple = puzzle.puzzle_paths.length > 1;
-        puzzle.puzzle_paths.forEach((path, index) => {
-          const suffix = multiple ? '-' + (index + 1) : '';
-          const label = multiple ? 'Download billede ' + (index + 1) : 'Download gåden';
-          card.append(imageDownload(path, 'gaade-' + number + suffix + '.png', label));
-        });
-      }
       if (hasOpened && !isOpen && puzzle.solution_path) {
         card.append(imageDownload(puzzle.solution_path, 'loesning-' + number + '.png', 'Download løsningen'));
       }
@@ -193,7 +180,7 @@ function puzzlePreview(paths, number) {
     thumbnail.src = url;
     preview.hidden = false;
   }).catch(() => {
-    // The download link remains available for retrying.
+    // Leave the preview hidden if the image could not be loaded.
   });
   preview.addEventListener('click', () => {
     enlargedTitle.textContent = 'Gåde ' + number;
