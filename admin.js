@@ -14,11 +14,19 @@ for (let n = 1; n <= 8; n++) select.add(new Option(`Gåde ${n}`, n));
 const parts = date => Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p => [p.type,p.value]));
 const toLocal = value => { if(!value) return ''; const p=parts(new Date(value)); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; };
 const fromLocal = value => { const target=Date.parse(value+'Z'); let t=target; for(let i=0;i<3;i++){ const p=parts(new Date(t)); const represented=Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`); t+=target-represented; } if(toLocal(new Date(t).toISOString())!==value.slice(0,16)) throw new Error('Tidspunktet findes ikke i dansk tid.'); return new Date(t).toISOString(); };
+function updateClosingTime() {
+ const localOpen = Date.parse(form.elements.opens.value + 'Z');
+ form.elements.closes.value = Number.isFinite(localOpen)
+   ? new Date(localOpen + 7 * 86400000).toISOString().slice(0, 16)
+   : '';
+}
+form.elements.opens.addEventListener('input', updateClosingTime);
+
 function fill() {
  const n = Number(select.value), p = puzzles.find(row => row.number === n);
  const dates = ['2026-11-30','2026-12-03','2026-12-07','2026-12-10','2026-12-14','2026-12-17','2026-12-21','2026-12-24'];
  form.elements.opens.value = p ? toLocal(p.opens_at) : `${dates[n-1]}T08:00`;
- form.elements.closes.value = p ? `${toLocal(p.closes_at)}:${parts(new Date(p.closes_at)).second}` : n < 8 ? `${dates[n]}T08:00` : '2026-12-31T23:59:59';
+ updateClosingTime();
  form.elements.points.value = p?.points ?? defaultPuzzlePoints(n);
  form.elements.answers.value = (p?.answers ?? []).join('\n');
  bonusField.hidden = n !== 2;

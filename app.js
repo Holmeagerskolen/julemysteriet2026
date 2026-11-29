@@ -74,7 +74,12 @@ async function load() {
     if (number === dates.length) {
       const deadline = document.createElement('p');
       deadline.className = 'puzzle-deadline';
-      deadline.innerHTML = 'Svar senest <strong>31. december 2026</strong>.';
+      const deadlineTime = document.createElement('strong');
+      const closesAt = puzzle?.closes_at ?? '2026-12-31T08:00:00+01:00';
+      deadlineTime.textContent = new Intl.DateTimeFormat('da-DK', {
+        timeZone: 'Europe/Copenhagen', dateStyle: 'long', timeStyle: 'short',
+      }).format(new Date(closesAt));
+      deadline.append('Svar inden ', deadlineTime, '.');
       card.append(deadline);
     }
 
