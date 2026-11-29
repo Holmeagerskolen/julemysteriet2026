@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#153d32">
   <meta name="description" content="Holmeagerskolens Julemysterie 2026 – saml dit hold og løs otte julegåder.">
   <title>Holmeagerskolens Julemysterie 2026</title>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script type="module" src="app.js?v=21"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="module" src="app.js?v=22"></script>
 </head>
 <body>
   <div class="announcement">✦ &nbsp; ET JULEMYSTERIE FOR HELE HOLMEAGERSKOLEN &nbsp; ✦</div>
@@ -73,7 +73,10 @@
       <h2 id="enlarged-title"></h2>
       <form method="dialog"><button class="button button-green" autofocus>Luk</button></form>
     </div>
-    <img id="enlarged-puzzle" alt="">
+    <div class="gallery-image-stage">
+      <img id="enlarged-puzzle" alt="">
+      <button id="gallery-image-next" type="button" aria-label="Klik næste – vis næste billede" hidden></button>
+    </div>
     <p id="gallery-position" role="status"></p>
     <div class="gallery-controls">
       <button id="gallery-prev" class="button button-green" type="button">← Forrige</button>

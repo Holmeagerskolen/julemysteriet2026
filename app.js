@@ -17,6 +17,7 @@ const enlargedTitle = document.querySelector('#enlarged-title');
 const galleryPosition = document.querySelector('#gallery-position');
 const galleryPrev = document.querySelector('#gallery-prev');
 const galleryNext = document.querySelector('#gallery-next');
+const galleryImageNext = document.querySelector('#gallery-image-next');
 let galleryImages = [];
 let galleryIndex = 0;
 let galleryNumber;
@@ -25,6 +26,7 @@ let galleryRequest = 0;
 async function showSlide(index) {
   const request = ++galleryRequest;
   galleryIndex = index;
+  galleryImageNext.hidden = true;
   galleryPrev.disabled = index === 0;
   galleryNext.disabled = index === galleryImages.length - 1;
   enlargedImage.removeAttribute('src');
@@ -40,6 +42,15 @@ async function showSlide(index) {
     if (request === galleryRequest) galleryPosition.textContent = label + ' · Billedet kunne ikke hentes.';
   }
 }
+
+enlargedImage.addEventListener('load', () => {
+  galleryImageNext.hidden = !puzzleDialog.open || galleryNumber !== 1
+    || galleryIndex !== 0 || galleryImages.length < 2;
+});
+galleryImageNext.addEventListener('click', () => {
+  galleryNext.focus();
+  showSlide(1);
+});
 
 galleryPrev.addEventListener('click', () => showSlide(galleryIndex - 1));
 galleryNext.addEventListener('click', () => showSlide(galleryIndex + 1));

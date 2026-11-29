@@ -52,3 +52,19 @@ form[aria-busy="true"] button:disabled { cursor: progress; }
 .gallery-controls button:disabled { opacity: .5; cursor: default; }
 #gallery-position { margin: .55rem 0; }
 #enlarged-download[hidden] { display: none; }
+
+.gallery-image-stage { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; }
+.puzzle-dialog .gallery-image-stage img { width: auto; max-width: 100%; }
+#gallery-image-next {
+  position: absolute;
+  left: 40%;
+  top: 89.5%;
+  width: 20%;
+  height: 6%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+#gallery-image-next:focus-visible { outline: 2px solid #f5d083; }
+#gallery-image-next[hidden] { display: none; }
