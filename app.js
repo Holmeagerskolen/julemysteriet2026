@@ -44,7 +44,7 @@ async function showSlide(index) {
 }
 
 enlargedImage.addEventListener('load', () => {
-  galleryImageNext.hidden = !puzzleDialog.open || ![1, 2].includes(galleryNumber)
+  galleryImageNext.hidden = !puzzleDialog.open || ![1, 2, 3].includes(galleryNumber)
     || galleryIndex !== 0 || galleryImages.length < 2;
 });
 galleryImageNext.addEventListener('click', () => {
