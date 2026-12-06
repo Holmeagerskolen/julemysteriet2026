@@ -3,6 +3,15 @@ import { url, key } from './config.js';
 import { displayTeamName } from './team-name.js';
 import { defaultPuzzlePoints } from './puzzle-points.js';
 const client = createClient(url, key);
+
+const imageExtensions = {'image/png': 'png', 'image/jpeg': 'jpg'};
+const maxImageSize = 10 * 1024 * 1024;
+async function uploadImage(number, field, file) {
+ const path = number + '/' + field + '-' + crypto.randomUUID() + '.' + imageExtensions[file.type];
+ const {error} = await client.storage.from('puzzle-images').upload(path, file, {contentType: file.type});
+ if (error) throw error;
+ return path;
+}
 const message = document.querySelector('#message'), loginSection = document.querySelector('#login-section'), dashboard = document.querySelector('#dashboard');
 const form = document.querySelector('#puzzle-form'), select = document.querySelector('#number');
 const logout = document.querySelector('#logout');
@@ -197,26 +206,16 @@ form.addEventListener('submit', async e => {
   if (row.answers.some(answer => /\s/.test(answer))) throw new Error('Hvert facit skal være ét ord.');
   const solution = form.elements.solution.files[0];
   const files = [...selectedImages, ...(solution ? [solution] : [])];
-  if (files.some(file => file.type !== 'image/png' || file.size > 10485760)) {
-   throw new Error('Vælg PNG-filer på højst 10 MB pr. billede.');
+  if (files.some(file => !Object.hasOwn(imageExtensions, file.type) || file.size > maxImageSize)) {
+   throw new Error('Vælg PNG- eller JPG-filer på højst 10 MB pr. billede.');
   }
   const newPaths = [];
-  for (const file of selectedImages) {
-   const path = n + '/puzzle-' + crypto.randomUUID() + '.png';
-   const {error} = await client.storage.from('puzzle-images').upload(path, file, {contentType: 'image/png'});
-   if (error) throw error;
-   newPaths.push(path);
-  }
+  for (const file of selectedImages) newPaths.push(await uploadImage(n, 'puzzle', file));
   if (newPaths.length) {
    row.puzzle_paths = newPaths;
    row.puzzle_path = newPaths[0];
   }
-  if (solution) {
-   const path = n + '/solution-' + crypto.randomUUID() + '.png';
-   const {error} = await client.storage.from('puzzle-images').upload(path, solution, {contentType: 'image/png'});
-   if (error) throw error;
-   row.solution_path = path;
-  }
+  if (solution) row.solution_path = await uploadImage(n, 'solution', solution);
   const {error}=await client.from('puzzles').upsert(row); if(error) throw error;
   const result=await client.from('puzzles').select('*').order('number'); if(result.error) throw result.error; puzzles=result.data; fill(); say(`Gåde ${n} er gemt.`);
  } catch(err) { say('Kunne ikke gemme: '+err.message); }
