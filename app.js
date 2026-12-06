@@ -12,34 +12,6 @@ let activeTeam = null;
 let calendarRequest = 0;
 const imageUrls = new Map();
 const puzzleDialog = document.querySelector('#puzzle-dialog');
-
-const puzzleMusic = document.querySelector('#puzzle-music');
-const puzzleSoundToggle = document.querySelector('#puzzle-sound-toggle');
-let puzzleSoundEnabled = localStorage.getItem('julemysteriet-puzzle-music') !== 'off';
-puzzleMusic.volume = 0.35;
-
-function updatePuzzleMusic() {
-  puzzleSoundToggle.setAttribute('aria-pressed', String(puzzleSoundEnabled));
-  puzzleSoundToggle.textContent = puzzleSoundEnabled ? 'Musik til' : 'Musik fra';
-  puzzleSoundToggle.setAttribute('aria-label', 'Musik');
-  if (puzzleDialog.open && puzzleSoundEnabled) {
-    puzzleMusic.play().catch(() => {
-      if (!puzzleDialog.open || !puzzleSoundEnabled) return;
-      puzzleSoundEnabled = false;
-      updatePuzzleMusic();
-    });
-  } else {
-    puzzleMusic.pause();
-  }
-}
-
-puzzleSoundToggle.addEventListener('click', () => {
-  puzzleSoundEnabled = !puzzleSoundEnabled;
-  localStorage.setItem('julemysteriet-puzzle-music', puzzleSoundEnabled ? 'on' : 'off');
-  updatePuzzleMusic();
-});
-puzzleDialog.addEventListener('close', updatePuzzleMusic);
-
 const enlargedImage = document.querySelector('#enlarged-puzzle');
 const enlargedTitle = document.querySelector('#enlarged-title');
 const galleryPosition = document.querySelector('#gallery-position');
@@ -246,7 +218,6 @@ function puzzlePreview(paths, number) {
     galleryNumber = number;
     galleryImages = paths;
     puzzleDialog.showModal();
-    updatePuzzleMusic();
     showSlide(0);
   });
   return preview;

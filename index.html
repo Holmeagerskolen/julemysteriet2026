@@ -7,7 +7,7 @@
   <meta name="description" content="Holmeagerskolens Julemysterie 2026 – saml dit hold og løs otte julegåder.">
   <title>Holmeagerskolens Julemysterie 2026</title><link rel="icon" type="image/png" sizes="128x128" href="favicon.png?v=1">
   <link rel="stylesheet" href="style.css?v=8">
-  <script type="module" src="app.js?v=25"></script>
+  <script type="module" src="app.js?v=24"></script>
 </head>
 <body>
   <div class="announcement">✦ &nbsp; ET JULEMYSTERIE FOR HELE HOLMEAGERSKOLEN &nbsp; ✦</div>
@@ -71,12 +71,8 @@
   <dialog id="puzzle-dialog" class="puzzle-dialog" aria-labelledby="enlarged-title">
     <div class="puzzle-dialog-top">
       <h2 id="enlarged-title"></h2>
-      <form method="dialog">
-        <button id="puzzle-sound-toggle" class="button button-green" type="button" aria-pressed="true">Musik</button>
-        <button class="button button-green" autofocus>Luk</button>
-      </form>
+      <form method="dialog"><button class="button button-green" autofocus>Luk</button></form>
     </div>
-    <audio id="puzzle-music" src="jingle-bells.wav" preload="none" loop></audio>
     <div class="gallery-image-stage">
       <img id="enlarged-puzzle" alt="">
       <button id="gallery-image-next" type="button" aria-label="Klik næste – vis næste billede" hidden></button>
