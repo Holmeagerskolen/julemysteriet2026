@@ -2,6 +2,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 import {url,key} from './config.js';
 import { displayTeamName } from './team-name.js';
 import { defaultPuzzlePoints } from './puzzle-points.js';
+import { createMusicQuizOverlay } from './music-quiz.js';
 const client=createClient(url,key);
 const grid=document.querySelector('#puzzle-grid');
 const previewRequested = new URLSearchParams(window.location.search).get('preview') === '1';
@@ -18,6 +19,10 @@ const galleryPosition = document.querySelector('#gallery-position');
 const galleryPrev = document.querySelector('#gallery-prev');
 const galleryNext = document.querySelector('#gallery-next');
 const galleryImageNext = document.querySelector('#gallery-image-next');
+const galleryViewport = document.querySelector('#gallery-viewport');
+const galleryOverlay = document.querySelector('#gallery-overlay');
+const musicQuizHint = document.querySelector('#music-quiz-hint');
+const musicQuizzes = new Map();
 let galleryImages = [];
 let galleryIndex = 0;
 let galleryNumber;
@@ -27,6 +32,10 @@ async function showSlide(index) {
   const request = ++galleryRequest;
   galleryIndex = index;
   galleryImageNext.hidden = true;
+  galleryViewport.classList.remove('has-music-quiz');
+  galleryViewport.scrollLeft = 0;
+  galleryOverlay.replaceChildren();
+  musicQuizHint.hidden = true;
   galleryPrev.disabled = index === 0;
   galleryNext.disabled = index === galleryImages.length - 1;
   enlargedImage.removeAttribute('src');
@@ -36,8 +45,20 @@ async function showSlide(index) {
   try {
     const url = await imageUrl(galleryImages[index]);
     if (request !== galleryRequest || !puzzleDialog.open) return;
+    let quiz = null;
+    if (galleryNumber === 4 && index === 1) {
+      if (!musicQuizzes.has(url)) musicQuizzes.set(url, createMusicQuizOverlay(url));
+      quiz = await musicQuizzes.get(url);
+      if (request !== galleryRequest || !puzzleDialog.open) return;
+    }
     enlargedImage.src = url;
     enlargedImage.alt = 'Gåde ' + galleryNumber + ', billede ' + (index + 1);
+    if (quiz) {
+      enlargedImage.alt = 'Julemusikquiz. Find det hemmelige ord.';
+      galleryOverlay.append(quiz);
+      galleryViewport.classList.add('has-music-quiz');
+      musicQuizHint.hidden = false;
+    }
   } catch {
     if (request === galleryRequest) galleryPosition.textContent = label + ' · Billedet kunne ikke hentes.';
   }
@@ -55,6 +76,7 @@ galleryImageNext.addEventListener('click', () => {
 galleryPrev.addEventListener('click', () => showSlide(galleryIndex - 1));
 galleryNext.addEventListener('click', () => showSlide(galleryIndex + 1));
 puzzleDialog.addEventListener('keydown', event => {
+  if (event.defaultPrevented || galleryOverlay.contains(event.target)) return;
   if (event.key === 'ArrowLeft' && !galleryPrev.disabled) showSlide(galleryIndex - 1);
   if (event.key === 'ArrowRight' && !galleryNext.disabled) showSlide(galleryIndex + 1);
 });
@@ -215,6 +237,7 @@ function puzzlePreview(paths, number) {
   });
   preview.addEventListener('click', () => {
     enlargedTitle.textContent = 'Gåde ' + number;
+    puzzleDialog.classList.toggle('puzzle-dialog-wide', number === 4);
     galleryNumber = number;
     galleryImages = paths;
     puzzleDialog.showModal();

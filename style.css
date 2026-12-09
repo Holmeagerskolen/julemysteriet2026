@@ -68,3 +68,52 @@ form[aria-busy="true"] button:disabled { cursor: progress; }
 }
 #gallery-image-next:focus-visible { outline: 2px solid #f5d083; }
 #gallery-image-next[hidden] { display: none; }
+
+.puzzle-dialog-wide { width: min(72rem, 96vw); }
+#music-quiz-hint { margin: 0 0 .6rem; }
+.music-quiz-scroll-hint { display: none; }
+.has-music-quiz { overflow-x: auto; }
+.has-music-quiz .gallery-image-stage {
+  width: 100%;
+  min-width: 46rem;
+  container-type: inline-size;
+}
+.puzzle-dialog .has-music-quiz img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 5160 / 3648;
+}
+.music-quiz-overlay { position: absolute; inset: 0; pointer-events: none; }
+.music-quiz-link,
+.music-quiz-cell {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+.music-quiz-link { border-radius: .4rem; }
+.music-quiz-link:hover,
+.music-quiz-link:focus-visible {
+  outline: 3px solid #1c7055;
+  background: #d7eddd45;
+}
+.music-quiz-cell {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #10362c;
+  font: 700 clamp(1rem, 2.2cqw, 1.65rem)/1 system-ui, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+.music-quiz-cell-secret { background: #f7ce5759; }
+.music-quiz-cell:focus {
+  outline: 2px solid #1c7055;
+  outline-offset: -2px;
+  background-color: #e0f2e398;
+  z-index: 1;
+}
+@media (max-width: 50rem) {
+  .music-quiz-scroll-hint { display: inline; }
+}
