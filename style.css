@@ -107,7 +107,6 @@ form[aria-busy="true"] button:disabled { cursor: progress; }
   text-align: center;
   text-transform: uppercase;
 }
-.music-quiz-cell-secret { background: #f7ce5759; }
 .music-quiz-cell:focus {
   outline: 2px solid #1c7055;
   outline-offset: -2px;

@@ -2,7 +2,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 import {url,key} from './config.js';
 import { displayTeamName } from './team-name.js';
 import { defaultPuzzlePoints } from './puzzle-points.js';
-import { createMusicQuizOverlay } from './music-quiz.js';
+import { createMusicQuizOverlay } from './music-quiz.js?v=2';
 const client=createClient(url,key);
 const grid=document.querySelector('#puzzle-grid');
 const previewRequested = new URLSearchParams(window.location.search).get('preview') === '1';

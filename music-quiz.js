@@ -2,7 +2,6 @@ const quizWidth = 5160;
 const quizHeight = 3648;
 const pdfWidth = 1190.5512;
 const pdfHeight = 841.692;
-const secretColumn = 6;
 
 // Grid lines measured on the quiz image. Rows follow the printed order.
 const columns = [2483, 2653, 2826, 2996, 3169, 3340, 3511, 3684, 3857, 4028,
@@ -66,16 +65,15 @@ function addCrossword(overlay, clues) {
   rows.forEach(({ number, start, length }, row) => {
     for (let col = start; col < start + length; col++) {
       const letter = col - start + 1;
-      const secret = col === secretColumn;
       const input = document.createElement('input');
       input.type = 'text';
       input.maxLength = 1;
       input.autocomplete = 'off';
       input.autocapitalize = 'characters';
       input.spellcheck = false;
-      input.className = secret ? 'music-quiz-cell music-quiz-cell-secret' : 'music-quiz-cell';
+      input.className = 'music-quiz-cell';
       const clue = letter === 1 ? ' ' + clues[number - 1] : '';
-      input.setAttribute('aria-label', `Spørgsmål ${number}, bogstav ${letter} af ${length}.${clue}${secret ? ' Gyldent felt.' : ''}`);
+      input.setAttribute('aria-label', `Spørgsmål ${number}, bogstav ${letter} af ${length}.${clue}`);
       place(input, columns[col] + 4, rowLines[row] + 4, columns[col + 1] - columns[col] - 8,
         rowLines[row + 1] - rowLines[row] - 8, quizWidth, quizHeight);
       input.addEventListener('focus', () => input.select());
