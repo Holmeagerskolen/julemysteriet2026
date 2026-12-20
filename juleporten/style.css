@@ -1,0 +1,103 @@
+/* Gåde 7 vises først, når kalenderen frigiver billedet af porten. */
+.puzzle-card:has(.gate-button) {min-width:0}
+.gate-button {
+  margin:.65rem 0;padding:0;cursor:pointer;background:var(--green);color:#fff3ca;
+  font-size:.9rem;font-weight:700;border:1px solid #bd9c61;overflow:hidden;
+}
+.gate-button img {width:100%;height:clamp(5rem,14vw,10rem);object-fit:cover;display:block}
+.gate-button img[hidden],.juleport [hidden] {display:none!important}
+.gate-button span {display:block;padding:.7rem .2rem}
+.gate-button:hover span {color:white;background:#235447}
+body:has(.juleport[open]) {overflow:hidden}
+.juleport {
+  width:min(68rem,97vw);max-width:97vw;max-height:96dvh;padding:0;
+  color:#fff1cf;background:radial-gradient(ellipse at center,#1d3b3c,#101e2b 82%);
+  border:1px solid #cfab69;border-radius:1rem;font:500 1rem/1.45 'DM Sans',system-ui,sans-serif;
+  overscroll-behavior:contain;
+}
+.juleport::backdrop {background:#061715db}
+.juleport :is(h2,h3,p) {margin:0}
+.juleport header {
+  display:flex;align-items:center;gap:.55rem;padding:.6rem .8rem;
+  background:#11352d;border-bottom:1px solid #ae7545;
+}
+.juleport h2 {margin-right:auto;font:bold clamp(1.15rem,4vw,1.65rem) Georgia,serif;color:#ffdd91}
+.juleport h3 {font:bold clamp(1.4rem,4vw,1.85rem)/1.13 Georgia,serif;overflow-wrap:anywhere}
+.juleport button {
+  padding:.52rem .76rem;min-height:2.55rem;font-weight:700;cursor:pointer;
+  background:#ffe3a3;color:#352112;border:1px solid #deae58;border-radius:.45rem;
+}
+.juleport :is(header,.easy-controls) button {background:#163d34;color:#fff4d8;border-color:#a98d54;font-size:.88rem}
+.juleport button:hover {filter:brightness(1.15)}
+.juleport :is(input,button,summary):focus-visible {outline:3px solid #ffe08c;outline-offset:2px}
+.juleport .easy-stage {display:grid;isolation:isolate;align-items:center}
+.juleport .easy-stage > * {grid-area:1/1;min-width:0}
+.juleport .easy-stage img {
+  display:block;width:100%;height:auto;max-height:calc(94dvh - 9rem);object-fit:contain;image-rendering:pixelated;
+}
+.juleport .gate-label {color:#ffe08c;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+#easy-welcome,.juleport .easy-bench {
+  padding:clamp(1rem,3vw,1.8rem);border:2px solid #c8935d;outline:3px solid #20160f;
+  border-radius:.7rem;background:#35251df7;box-shadow:0 12px 45px #040c0dc9;
+}
+#easy-welcome {width:min(calc(100% - 2rem),31rem);margin:1rem auto}
+#easy-welcome h3 {margin-top:.45rem}
+#easy-welcome p:not(.gate-label) {margin:.8rem 0}
+.juleport .easy-puzzle {align-self:end;width:min(calc(100% - 1.5rem),37rem);margin:1rem auto}
+#easy-lights {
+  display:grid;grid-template-columns:repeat(24,1fr);justify-items:center;
+  gap:.65rem 0;background:#112c23;border:1px solid #bba072;border-radius:.55rem .55rem 0 0;
+  margin:0 .55rem;padding:.65rem .35rem .5rem;
+}
+#easy-lights span {width:.59rem;height:.66rem;border-radius:45% 45% 55% 55%;background:#345046;box-shadow:0 -.2rem #698678}
+#easy-lights .is-lit {background:#ffe08c;box-shadow:0 -.2rem #9a7946,0 0 .55rem #ffc867}
+#easy-lights .is-lit:nth-child(3n) {background:#ffc2ac;box-shadow:0 -.2rem #a57659,0 0 .55rem #ff9a76}
+#easy-lights .is-lit:nth-child(3n + 1) {background:#a7ead1;box-shadow:0 -.2rem #3c8767,0 0 .55rem #7bdeb5}
+.juleport .easy-bench {padding:.85rem 1rem;background:repeating-linear-gradient(#543629 0 32px,#593a2c 32px 35px)}
+#easy-round {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.55rem 1rem}
+#easy-question {margin-top:.2rem}
+#easy-form label {display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem}
+#easy-form div {display:flex;gap:.45rem}
+#easy-answer {width:100%;min-width:0;border:1px solid #d59d61;background:#2c1e19;color:#fff8df;border-radius:.35rem;padding:.5rem;font:inherit}
+#easy-form button {font-size:1.25rem;line-height:1}
+#easy-feedback {grid-column:1/-1;color:#ffdbbe}
+#easy-feedback:empty {display:none}
+#easy-finished {text-align:center}
+#easy-finished p {margin:.6rem 0}
+#easy-finished strong {color:#ffdc81;font-size:1.25rem}
+.juleport .easy-controls {display:flex;align-items:start;gap:.6rem;justify-content:space-between;padding:.6rem .85rem}
+#easy-restart {flex:none}
+#easy-review summary {cursor:pointer;font-size:.9rem;padding:.5rem 0}
+#easy-steps {display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.65rem}
+#easy-steps button {min-width:2.55rem;padding:.35rem}
+@media (min-width:50rem) and (min-height:35rem) {
+  .juleport .easy-stage:has(#easy-finished:not([hidden])) {grid-template-columns:1.55fr 1fr}
+  .juleport .easy-stage:has(#easy-finished:not([hidden])) > * {grid-area:auto;align-self:center}
+  .juleport .easy-stage:has(#easy-finished:not([hidden])) #easy-lights {grid-template-columns:repeat(12,1fr)}
+}
+@media (max-width:49.99rem),(max-height:34.99rem) {
+  .juleport .easy-stage > * {grid-area:auto}
+  .juleport .easy-stage img {max-height:36dvh}
+  .juleport .easy-stage:has(#easy-welcome:not([hidden])) img {max-height:22dvh}
+  #easy-welcome {padding:.9rem;font-size:.93rem;margin:.75rem auto}
+  .juleport header {gap:.4rem;padding:.45rem .6rem}
+  .juleport header button {font-size:.8rem;padding:.35rem .45rem}
+  .juleport .easy-bench {padding:.75rem}
+  .juleport .easy-puzzle {margin:.65rem auto}
+}
+@media (max-width:30rem) {
+  #easy-round {grid-template-columns:minmax(0,1fr)}
+  #easy-lights {grid-template-columns:repeat(12,1fr)}
+}
+@media (max-width:23rem) {
+  .gate-button {font-size:.77rem}
+  #easy-welcome {font-size:.88rem;margin:.5rem auto}
+  #easy-welcome p:not(.gate-label) {margin:.55rem 0}
+}
+@media (max-height:28rem) and (orientation:landscape) {
+  .juleport .easy-stage {grid-template-columns:minmax(0,1fr) minmax(19rem,1.3fr)}
+  .juleport .easy-stage img {max-height:60dvh}
+  #easy-lights {grid-template-columns:repeat(12,1fr)}
+  #easy-round {grid-template-columns:minmax(0,1fr)}
+  .juleport .easy-stage:has(#easy-welcome:not([hidden])) img {max-height:50dvh}
+}

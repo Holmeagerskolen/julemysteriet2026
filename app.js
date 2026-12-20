@@ -10,6 +10,7 @@ const previewStatus = document.querySelector('#preview-status');
 const dates = ['2026-11-30', '2026-12-03', '2026-12-07', '2026-12-10',
   '2026-12-14', '2026-12-17', '2026-12-21', '2026-12-24'];
 let activeTeam = null;
+let playerId = null;
 let calendarRequest = 0;
 const imageUrls = new Map();
 const puzzleDialog = document.querySelector('#puzzle-dialog');
@@ -106,9 +107,13 @@ async function load() {
 
   clearTimeout(nextCalendarUpdate);
   const now = Date.now();
-  const nextChange = Math.min(...data.flatMap(puzzle => [
+  let nextChange = Math.min(...data.flatMap(puzzle => [
     Date.parse(puzzle.opens_at), Date.parse(puzzle.closes_at),
   ]).filter(time => time > now));
+  // Prøv igen, hvis enheden er lidt foran serveren ved åbningen.
+  if (data.some(p => p.number === 7 && !p.puzzle_path && Date.parse(p.opens_at) <= now && now < Date.parse(p.closes_at))) {
+    nextChange = Math.min(nextChange, now + 15000);
+  }
   if (!preview && Number.isFinite(nextChange)) {
     nextCalendarUpdate = setTimeout(load, Math.min(nextChange - now + 1000, 2147483647));
   }
@@ -119,7 +124,8 @@ async function load() {
   });
   for (let number = 1; number <= dates.length; number++) {
     const puzzle = data.find(row => row.number === number);
-    const hasOpened = puzzle && (preview || now >= Date.parse(puzzle.opens_at));
+    // Gåde 7 frigives af serveren, også hvis elevens ur går forkert.
+    const hasOpened = puzzle && (preview || (number === 7 ? !!puzzle.puzzle_path : now >= Date.parse(puzzle.opens_at)));
     const isOpen = hasOpened && (preview || now < Date.parse(puzzle.closes_at));
     const card = document.createElement('article');
     card.className = 'puzzle-card';
@@ -135,6 +141,8 @@ async function load() {
       gift.textContent = '🎁';
       gift.setAttribute('aria-hidden', 'true');
       card.append(gift);
+    } else if (number === 7 && puzzle.puzzle_path) {
+      card.append(gateButton(puzzle.puzzle_path, preview, isOpen));
     } else if (puzzle.puzzle_path) {
       const paths = puzzle.puzzle_paths?.[0] === puzzle.puzzle_path
         ? puzzle.puzzle_paths
@@ -184,6 +192,37 @@ async function load() {
     cards.append(card);
   }
   grid.replaceChildren(cards);
+}
+
+function gateButton(path, preview, isOpen) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'gate-button';
+  button.innerHTML = '<img alt="" hidden><span>Åbn Juleporten</span>';
+  const img = button.querySelector('img');
+  imageUrl(path).then(url => {
+    img.src = url;
+    img.hidden = false;
+  }).catch(() => {}); // Knappen kan stadig åbne spillet og prøve igen.
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const [{openGate}, gate] = await Promise.all([import('./juleporten/game.js?v=1'), imageUrl(path)]);
+      if (!button.isConnected) return;
+      openGate(gate, preview ? 'preview' : playerId ?? 'guest', isOpen, word => {
+        const answer = grid.querySelector('.gate-button')?.closest('article').querySelector('.answer-form input:enabled');
+        if (word && answer) {
+          answer.value = word;
+          answer.focus();
+        }
+      });
+    } catch {
+      button.querySelector('span').textContent = 'Prøv at åbne igen';
+    } finally {
+      button.disabled = false;
+    }
+  });
+  return button;
 }
 
 function imageUrl(path) {
@@ -308,6 +347,8 @@ async function showSession(session) {
   const request = ++sessionRequest;
   const result = session ? await client.rpc('my_team_roster') : {};
   if (request !== sessionRequest) return;
+  if (playerId !== (session?.user.id ?? null)) document.querySelector('dialog.juleport')?.close();
+  playerId = session?.user.id ?? null;
   activeTeam = result.data?.name ?? null;
   if (session && !result.error) {
     createForm.team_name.value = activeTeam ?? '';

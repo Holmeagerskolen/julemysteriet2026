@@ -1,0 +1,27 @@
+// Sammenlign indtastningen med SHA-256 af det normaliserede svar, så facit ikke ligger i klartekst.
+export const puzzles = [
+  ["Hint: A","PiPoFgA5WUoziU9lZOGxNIu9egCI1CxKy3PurtWcAJ0="],
+  ["Hint: 2","TgdAhWK+24tgzgXB3s/jrRa3IjCWfeAfZAt+Rym0n84="],
+  ["Hint: Three","BO+vCA9aPnThwp0cpqSFaTgsu80yTo1Z0rg+8hwDnwA="],
+  ["firkant","KAHe7XOFCWLhLHd3fQVgxInpHhSzdgOBrykQnrW6Y4w="],
+  ["So","tzfKfuVjroDkV7s9Hf5k7dK0wBWo+Itvh9XBE7aIl/0="],
+  ["Lørdag","owL+3kPdSU0DZ+wsLPKjGCChIYBwh3dPyXYhf3/tmCE="],
+  ["Uranus","2NW2dyyPJ+H7S6DaK+wjOU/rqpUoADevRaf+0Fil4Yk="],
+  ["Holland","d3tu3KlGfZtfhKcQgeHSWeZIX/gF3bWBN0L8AtY94Ms="],
+  ["Skytte","8u/bCLWNkBtKGvv8mwxNnfSIOmP4GP8THlNy23RWoj8="],
+  ["100","m9sq9nmSBKKZxgOZS45ADksf1iXv23QGbMhp/uQsnfM="],
+  ["Knægt","UM4SYR9jka0+rRSSSL6dwwlQIn5B/ruD6oOLSSnlJM0="],
+  ["Mu","MIbPRozMqHzHhA4HVZR1JqA57qNfSGAC1/HFPXxYaGo="],
+  ["s","GKw+c0PwFokMUQ6T+TUmEWnZ4/VlQ2Qpgw+vCTT0+OQ="],
+  ["Kakuna","fQQjqxWpphoA6bu3aQvPOKWLP8urmr3/6J6HxME34n4="],
+  ["Sudan","vRlIhvCGdidCHZ7A1Uz1cAAnZnRLVp+JtBcvUMuXJA0="],
+  ["Abraham Lincoln","IQGJmxmAqqGYkpk1LiL7zG5wC3ayIai272rFk9Jsoi8="],
+  ["Siebzehn","HV2tyGRby1rX6o/eCrwAXFSUpGjVYGuhq9ffYNZTRLA="],
+  ["Octadecan","oFPG5wIfa8Xw1r5NOsQD3ihef47lowpOXblGC2XvLuY="],
+  ["Junglebogen","eg0TMcVSIthoe0kX6nMa2v6QOQKvJ/PF182H8TLsy2Y="],
+  ["210","E42egJ44anuAB5HR9mT1bRxV89G6QRuVCGJym8SGxc4="],
+  ["10101","23V7c9zVASA+AUj7KsjLkMdr5EwgfZgbzC3PnDx41dA="],
+  ["Titan","Pjskam+jaDugsu0IHkCgxZDM/YE/YKieSWYSZBr7wB4="],
+  ["Lille Juleaften","JoLY5xiBCTl+BvztU9/D9OziAQtKR+O13glsMlqmsfg="],
+  ["Opal","SY7htkFPE5MZoS5nolFtRucnbVvvpYCA0D6gBniK8V0="]
+];
