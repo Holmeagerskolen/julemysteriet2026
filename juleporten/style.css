@@ -94,10 +94,17 @@ body:has(.juleport[open]) {overflow:hidden}
   #easy-welcome {font-size:.88rem;margin:.5rem auto}
   #easy-welcome p:not(.gate-label) {margin:.55rem 0}
 }
+@media (max-height:39rem) and (orientation:portrait) {
+  .juleport .easy-stage:has(#easy-welcome:not([hidden])) img {max-height:10dvh;object-fit:cover;object-position:50% 70%}
+  #easy-welcome p:not(.gate-label) {margin:.45rem 0}
+}
 @media (max-height:28rem) and (orientation:landscape) {
   .juleport .easy-stage {grid-template-columns:minmax(0,1fr) minmax(19rem,1.3fr)}
   .juleport .easy-stage img {max-height:60dvh}
   #easy-lights {grid-template-columns:repeat(12,1fr)}
   #easy-round {grid-template-columns:minmax(0,1fr)}
-  .juleport .easy-stage:has(#easy-welcome:not([hidden])) img {max-height:50dvh}
+  .juleport .easy-stage:has(#easy-welcome:not([hidden])) {display:block}
+  .juleport .easy-stage:has(#easy-welcome:not([hidden])) img {display:none}
+  #easy-welcome {width:calc(100% - 1.5rem);margin:.55rem auto;padding:.65rem 1rem;font-size:.88rem}
+  #easy-welcome p:not(.gate-label) {margin:.35rem 0}
 }

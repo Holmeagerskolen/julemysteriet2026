@@ -207,7 +207,7 @@ function gateButton(path, preview, isOpen) {
   button.addEventListener('click', async () => {
     button.disabled = true;
     try {
-      const [{openGate}, gate] = await Promise.all([import('./juleporten/game.js?v=1'), imageUrl(path)]);
+      const [{openGate}, gate] = await Promise.all([import('./juleporten/game.js?v=2'), imageUrl(path)]);
       if (!button.isConnected) return;
       openGate(gate, preview ? 'preview' : playerId ?? 'guest', isOpen, word => {
         const answer = grid.querySelector('.gate-button')?.closest('article').querySelector('.answer-form input:enabled');

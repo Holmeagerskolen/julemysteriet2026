@@ -15,10 +15,12 @@ export function openGate(gateUrl, player, isOpen, returnWord) {
       <img id="easy-village" hidden alt="Julemanden vinker fra stalden med sine rensdyr og den pakkede kane">
       <section id="easy-welcome" hidden>
         <p class="gate-label">Gåde 7 · 24 lys</p>
-        <h3>Kan I åbne porten?</h3>
-        <p>Julemanden venter i værkstedet. Tænd de 24 lys med jeres svar.</p>
-        <p>Hvert hint hører til en ny rækkefølge. I gåde 1 får I det første led og skal finde det andet. I gåde 2 får I det andet led og skal finde det tredje. Fortsæt sådan til gåde 24.</p>
-        <p>Det sidste svar er holdets facit til gåde 7.</p>
+        <h3>Rejsen til Juleporten</h3>
+        <p>Denne gåde er en rejse, der begynder med det første af noget. Jeres opgave er at finde det næste i rækken.</p>
+        <p>Det næste hint er nummer to i en ny række. Nu skal I finde nummer tre.</p>
+        <p>For hvert rigtigt svar tænder I et lys. Sådan fortsætter I, til I når vejs ende.</p>
+        <p><strong>Svaret på gåden er det sidste svar i rækken.</strong></p>
+        <p>Rigtig god fornøjelse!</p>
         <button id="easy-start">Start gåde 1</button>
       </section>
       <div class="easy-puzzle" hidden>
@@ -147,7 +149,8 @@ export function openGate(gateUrl, player, isOpen, returnWord) {
     puzzle.hidden = controls.hidden = true;
     get('gate').hidden = false;
     get('village').hidden = true;
-    get('start').focus();
+    get('start').focus({preventScroll:true});
+    dialog.scrollTop = 0;
     updateMusic();
   }
 
