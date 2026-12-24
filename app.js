@@ -111,7 +111,7 @@ async function load() {
     Date.parse(puzzle.opens_at), Date.parse(puzzle.closes_at),
   ]).filter(time => time > now));
   // Prøv igen, hvis enheden er lidt foran serveren ved åbningen.
-  if (data.some(p => p.number === 7 && !p.puzzle_path && Date.parse(p.opens_at) <= now && now < Date.parse(p.closes_at))) {
+  if (data.some(p => [7, 8].includes(p.number) && !p.puzzle_path && Date.parse(p.opens_at) <= now && now < Date.parse(p.closes_at))) {
     nextChange = Math.min(nextChange, now + 15000);
   }
   if (!preview && Number.isFinite(nextChange)) {
@@ -124,8 +124,8 @@ async function load() {
   });
   for (let number = 1; number <= dates.length; number++) {
     const puzzle = data.find(row => row.number === number);
-    // Gåde 7 frigives af serveren, også hvis elevens ur går forkert.
-    const hasOpened = puzzle && (preview || (number === 7 ? !!puzzle.puzzle_path : now >= Date.parse(puzzle.opens_at)));
+    // Gåde 7 og 8 frigives af serveren, også hvis elevens ur går forkert.
+    const hasOpened = puzzle && (preview || ([7, 8].includes(number) ? !!puzzle.puzzle_path : now >= Date.parse(puzzle.opens_at)));
     const isOpen = hasOpened && (preview || now < Date.parse(puzzle.closes_at));
     const card = document.createElement('article');
     card.className = 'puzzle-card';
@@ -143,6 +143,8 @@ async function load() {
       card.append(gift);
     } else if (number === 7 && puzzle.puzzle_path) {
       card.append(gateButton(puzzle.puzzle_path, preview, isOpen));
+    } else if (number === 8 && puzzle.puzzle_path) {
+      card.append(flightButton(preview, isOpen));
     } else if (puzzle.puzzle_path) {
       const paths = puzzle.puzzle_paths?.[0] === puzzle.puzzle_path
         ? puzzle.puzzle_paths
@@ -192,6 +194,33 @@ async function load() {
     cards.append(card);
   }
   grid.replaceChildren(cards);
+}
+
+function flightButton(preview, isOpen) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'kanetur-button';
+  button.innerHTML = '<img src="kanetur/forside.webp" alt=""><span>Åbn Julemandens gådespil</span>';
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      const {openFlight} = await import('./kanetur/open.js?v=1');
+      if (!button.isConnected) return;
+      const mode = preview || !isOpen ? 'practice' : activeTeam ? 'team' : 'guest';
+      openFlight(preview ? 'preview' : playerId ?? 'guest', mode, word => {
+        const input = grid.querySelector('.kanetur-button')?.closest('article').querySelector('.answer-form input:enabled');
+        if (word && input) {
+          input.value = word;
+          input.focus();
+        }
+      });
+    } catch {
+      button.querySelector('span').textContent = 'Prøv at åbne igen';
+    } finally {
+      button.disabled = false;
+    }
+  };
+  return button;
 }
 
 function gateButton(path, preview, isOpen) {
