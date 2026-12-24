@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julemandens gådespil – USA</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050b22;color:white;font-family:system-ui,sans-serif;overflow:hidden}body{display:grid;place-items:center}
+#preview{width:min(100vw,calc(177.778vh - 105px))}#game{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#122761;isolation:isolate}
+#background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+#travelStrip{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+#travelStrip.active{display:block}
+#flightPanorama{position:absolute;top:0;left:0;height:100%;display:none;pointer-events:none}
+#game.flying #flightPanorama{display:block;will-change:transform}
+#riddle{transition:opacity .45s ease}
+#game.flying #riddle{opacity:0;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sleigh{position:absolute;top:0;left:0;width:43%;height:auto;pointer-events:none;user-select:none;will-change:transform;filter:drop-shadow(0 4px 1px #09113260)}
+#hud{position:absolute;top:2%;left:2%;right:2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font:900 clamp(12px,2.5vw,34px)/1.2 ui-monospace,monospace;letter-spacing:.08em;text-shadow:2px 2px #05091e,-2px -2px #05091e,2px -2px #05091e,-2px 2px #05091e;z-index:5;pointer-events:none}
+.country,.status{display:flex;align-items:center;gap:.35em}#progress{color:#ff4050;justify-self:center}#levelNumber{justify-self:end}.flag.nz{background:#12336d url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMTIzMzZkIi8+Cjxzdmcgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMzAgMjAiPgo8cGF0aCBkPSJNMCAwTDMwIDIwTTMwIDBMMCAyMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMCAwTDMwIDIwTTMwIDBMMCAyMCIgc3Ryb2tlPSIjY2MyNTM1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMTUgMFYyME0wIDEwSDMwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0xNSAwVjIwTTAgMTBIMzAiIHN0cm9rZT0iI2NjMjUzNSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPC9zdmc+CjxnIGZpbGw9IiNkNTI5NDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIwLjgiPgo8cGF0aCBkPSJNNDcgNWwxLjEgM2gzbC0yLjQgMS44IDEgMy0yLjctMS44LTIuNyAxLjggMS0zTDQzIDhoM3oiLz4KPHBhdGggZD0iTTM5IDE0bDEgMi43aDIuOGwtMi4yIDEuNi45IDIuNy0yLjUtMS43LTIuNCAxLjcuOS0yLjctMi4yLTEuNkgzOHoiLz4KPHBhdGggZD0iTTU0IDE2bDEgMi43aDIuOGwtMi4yIDEuNi45IDIuNy0yLjUtMS43LTIuNCAxLjcuOS0yLjctMi4yLTEuNkg1M3oiLz4KPHBhdGggZD0iTTQ3IDI4bDEuMSAzaDNsLTIuNCAxLjggMSAzLTIuNy0xLjgtMi43IDEuOCAxLTNMNDMgMzFoM3oiLz4KPC9nPjwvc3ZnPgo=") center/100% 100% no-repeat}.flag.nz:before,.flag.nz:after{display:none}.flag.ie{background:linear-gradient(to right,#169b62 0 33.333%,#fff 33.333% 66.666%,#ff883e 66.666% 100%)}.flag.ie:before,.flag.ie:after{display:none}.flag.emoji{background:none;box-shadow:none;width:auto;height:1em;font-size:1.08em;line-height:1}.flag.emoji:before,.flag.emoji:after{display:none}.flag.se{background:#006aa7}.flag.se:before,.flag.se:after{background:#fecc00}.flag.ro{background:linear-gradient(to right,#002b7f 0 33.333%,#fcd116 33.333% 66.666%,#ce1126 66.666% 100%)}.flag.ro:before,.flag.ro:after{display:none}.flag.pl{background:linear-gradient(to bottom,#fff 0 50%,#dc143c 50% 100%)}.flag.pl:before,.flag.pl:after{display:none}.flag{display:inline-block;position:relative;width:1.5em;height:1em;background:#c91b35;box-shadow:0 0 0 2px #060b22}.flag:before,.flag:after{content:"";position:absolute;background:white}.flag:before{width:100%;height:16%;top:42%}.flag:after{height:100%;width:12%;left:31%}.heart{color:#f34053;font-size:1.3em;text-shadow:2px 2px #05091e,-2px -2px #05091e,2px -2px #05091e,-2px 2px #05091e}
+button{font:700 clamp(12px,1.5vw,16px)/1.1 system-ui,sans-serif;color:#fff;background:#101d43e8;border:1px solid #9ab7ff80;padding:.65em .9em;border-radius:6px;cursor:pointer;box-shadow:0 2px 0 #060b22}button:hover,button:focus-visible{background:#304d88;outline:2px solid #ffe0a0}#badge{position:absolute;top:8%;right:2%;font-size:clamp(9px,1.05vw,13px);letter-spacing:.12em;color:#ffc67f;text-shadow:1px 1px #000;z-index:5}
+
+.answer-row[hidden]{display:none}
+#continueJourney{font-size:clamp(10px,2.4cqw,17px);padding:.35em .9em}
+#riddle{position:absolute;z-index:7;width:45%;aspect-ratio:3;left:50%;bottom:0.8%;transform:translateX(-50%);background:none;display:flex;align-items:center;justify-content:center;container-type:inline-size}
+#riddle::before,#riddle::after{content:"";position:absolute;inset:0;background:url("gaadefelt.webp") center/100% 100% no-repeat;pointer-events:none}
+#riddle::before{opacity:.35;clip-path:polygon(11.5% 21%,88.5% 21%,88.5% 34%,95.5% 34%,95.5% 86%,4.5% 86%,4.5% 34%,11.5% 34%)}
+#riddle::after{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,11.5% 21%,11.5% 34%,4.5% 34%,4.5% 86%,95.5% 86%,95.5% 34%,88.5% 34%,88.5% 21%,11.5% 21%,0 0)}
+#riddleForm{position:relative;z-index:1;width:83%;height:74%;margin-top:3%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.35cqw;text-align:center}
+#question{font:800 clamp(10px,3.45cqw,27px)/1.18 system-ui,sans-serif;color:#fffcf3;text-shadow:2px 2px #000;margin:0;max-width:100%}
+.answer-row{width:93%;display:flex;align-items:stretch;gap:1.3cqw;justify-content:center}
+#answer{width:65%;min-width:0;background:#fff5de;border:2px solid #c99139;border-radius:3px;color:#211a19;padding:.75cqw 1.3cqw;font:600 clamp(10px,2.6cqw,19px)/1.2 system-ui,sans-serif;outline:none}
+#answer:focus{border-color:#ffeb8a;box-shadow:0 0 0 2px #ffd48070}
+#submitAnswer{background:#9d1b2c;border:2px solid #ffce71;color:#fff6de;padding:.7cqw 2.2cqw;min-width:24%;font:900 clamp(10px,2.6cqw,19px)/1.2 ui-monospace,monospace;border-radius:3px;text-shadow:1px 1px #5e0c16;box-shadow:0 2px 0 #53141a}
+#submitAnswer:hover{background:#be2636}
+#feedback{margin:0;min-height:1.2em;font:700 clamp(9px,2.15cqw,16px)/1.12 system-ui,sans-serif;color:#ffdb90}
+#feedback[data-state="correct"]{color:#9dffa9}
+#feedback[data-state="wrong"]{color:#ffc0b2}
+[hidden]{display:none!important}
+#preview{width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh)}
+#game{container-type:inline-size}
+#hud{top:2.5%;left:2.2%;right:2.2%;font-size:clamp(12px,2.25cqw,35px);gap:.65em}
+.country{min-width:0;font-size:.95em;letter-spacing:.04em}
+#progress{color:#fff4bb;font-variant-numeric:tabular-nums}
+#levelNumber{white-space:nowrap;letter-spacing:.035em}
+#badge{top:9%;font:800 clamp(10px,1.3cqw,21px)/1.2 ui-monospace,monospace;text-shadow:1px 2px 3px #010619,0 0 5px #010619;color:#fff4bc}
+#riddle{width:60%;max-width:950px;bottom:1.6%;container-type:inline-size}
+#riddle::before{opacity:.94}
+#riddleForm{position:absolute;width:auto;height:auto;inset:19% 6.6% 12%;margin:0;gap:1.05cqw}
+#question{font:750 3.03cqw/1.18 system-ui,sans-serif;letter-spacing:-.012em;max-width:100%;text-wrap:balance;text-shadow:1px 2px 2px #030921}
+.answer-row{width:83%;gap:1.15cqw;flex-shrink:0}
+#answer,#submitAnswer,#continueJourney{font-size:2.6cqw;line-height:1.2;min-height:5.7cqw;padding:.8cqw 1.65cqw;border-radius:.65cqw}
+#answer{width:68%;min-width:0}
+#submitAnswer{min-width:23%;letter-spacing:.06em}
+#continueJourney,#skip{background:#9d1b2c;color:#fff8df;border:2px solid #ffce71;font-weight:800;box-shadow:0 2px 0 #53141a}
+#continueJourney{padding-inline:3.3cqw}
+#continueJourney:hover,#skip:hover{background:#be2636}
+#continueJourney:disabled{opacity:.8;cursor:progress}
+#feedback{font:700 2.2cqw/1.1 system-ui,sans-serif;min-height:2.5cqw;max-width:100%}
+#skip{position:absolute;z-index:9;right:2.4%;bottom:4%;font-size:clamp(12px,1.3cqw,19px)}
+#game:not(.flying) #skip{display:none}
+@media (max-width:1050px){#riddle{width:68%}}
+@media (max-width:780px){#riddle{width:74%}#hud{font-size:2.3cqw}}
+@media (max-aspect-ratio: 1/1){
+  html,body{height:auto;overflow:auto}
+  body{min-height:100vh;min-height:100svh;align-content:center}
+  #preview{width:100%}
+  #game{aspect-ratio:auto;overflow:visible;background:#050b22;padding-top:56.25%}
+  #background,#travelStrip,#flightPanorama,#fx{height:56.25cqw}
+  #game.flying #flightPanorama{clip-path:inset(0)}
+  #preview{overflow:hidden}
+  #riddle{position:relative;left:0;bottom:auto;transform:none;width:100%;max-width:none;aspect-ratio:1.65;margin:-1% 0 0}
+  #riddleForm{inset:19% 7% 13%;gap:2.5cqw}
+  #question{font-size:4.15cqw;line-height:1.2}
+  .answer-row{width:98%;gap:2cqw}
+  #answer,#submitAnswer,#continueJourney{font-size:max(16px,4cqw);min-height:10.4cqw;border-radius:1cqw}
+  #answer{width:66%}
+  #submitAnswer{min-width:26%}
+  #feedback{font-size:3.45cqw;min-height:4cqw}
+  #hud{top:2cqw;font-size:2.8cqw;gap:1cqw}
+  .country{font-size:.89em}
+  #badge{top:7cqw;font-size:2.4cqw}
+  #skip{bottom:auto;top:60cqw;right:50%;transform:translateX(50%)}
+}
+
+@media(max-height:460px) and (min-aspect-ratio:1/1){
+#riddle{width:80%}#question{font-size:3.3cqw}#feedback{font-size:2.55cqw}#answer,#submitAnswer,#continueJourney{font-size:3.05cqw}
+}
+</style>
+</head>
+<body>
+<div id="preview"><main id="game" aria-label="Julemandens gådespil, USA">
+<img id="background" alt="New York med Frihedsgudinden og USA’s flag">
+<canvas id="travelStrip" aria-hidden="true"></canvas>
+<canvas id="flightPanorama" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="sleigh" width="1086" height="362" role="img" aria-label="Julemanden flyver med fire animerede rensdyr"></canvas>
+<header id="hud"><div class="country"><span class="flag emoji" id="flag">🇺🇸</span><span id="countryName">USA</span></div><div class="status" id="progress" aria-label="Fremdrift">0,00%</div><div id="levelNumber">BANE 1</div></header>
+<span id="badge"></span>
+<section id="riddle" aria-labelledby="question">
+<form id="riddleForm">
+
+<h1 id="question">Hvad hælder mange amerikanske børn i glasset til julemandens småkager?</h1>
+<div class="answer-row" hidden><input id="answer" name="answer" type="text" placeholder="Skriv ét ord…" aria-label="Dit svar i ét ord" autocomplete="off" spellcheck="false" maxlength="42" autocapitalize="off" autocorrect="off" required><button id="submitAnswer" type="submit">SVAR</button></div>
+<button hidden id="continueJourney" type="button">Flyv videre</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+</form>
+</section>
+<button type="button" id="skip">Spring flyveturen over</button>
+</main>
+
+</div>
+<script src="game.js?v=1"></script>
+</body>
+</html>

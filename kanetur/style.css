@@ -1,0 +1,41 @@
+.puzzle-card:has(.kanetur-button){min-width:0}
+.kanetur-button {
+  margin:.65rem 0;padding:0;cursor:pointer;background:var(--green);color:#fff3ca;
+  font-size:.9rem;font-weight:700;border:1px solid #bd9c61;overflow:hidden;
+}
+.kanetur-button img {width:100%;height:clamp(5rem,14vw,10rem);object-fit:cover;display:block}
+.kanetur-button span {display:block;padding:.7rem .2rem}
+.kanetur-button:hover span {color:white;background:#235447}
+dialog.kanetur {
+  margin:auto;width:min(97vw,38rem);background:#031c16;
+  border-color:#c49c56;max-height:96dvh;overflow:auto;
+}
+.kanetur .intro {
+  color:#fff6e1;background:linear-gradient(#011d1690,#011d1650),url(gran.webp) center / 100% 100% no-repeat;
+  padding:clamp(2rem,7dvh,4.6rem) .6rem clamp(2rem,6dvh,4rem);text-align:center;
+}
+.kanetur .intro h2 {
+  margin:.1rem 0 .72em;color:#ffda8b;font:normal clamp(1.45rem,min(6.7vw,4.4dvh),2.3rem)/1.2 Georgia,serif;
+}
+.kanetur .intro p {
+  margin:0 auto 1em;color:inherit;font:clamp(1rem,min(4.4vw,2.65dvh),1.34rem)/1.31 Georgia,serif;
+  letter-spacing:normal;text-shadow:0 2px 6px #000;
+}
+.kanetur .intro p:last-of-type {color:#ffd681;font-style:italic}
+.kanetur .intro .stars {display:block;color:#ffdc95;margin:.1rem 0 .6rem;letter-spacing:.13em;font-size:.8rem}
+.kanetur button.start-flight {padding:.72rem 1.4rem;box-shadow:0 3px #8f6332;font-size:1rem}
+.kanetur button.start-flight:hover {background:#fff1cf}
+.kanetur button.restart {display:block;margin:.56rem auto 0;color:#ffefce;background:#00241dcc;border:none;text-decoration:underline}
+.kanetur button.close-flight {position:absolute;right:.55rem;top:.55rem;z-index:2;min-height:2rem;color:#ffe4a8;background:#0b3028;border:1px solid #a98d54;font-size:.85rem}
+.kanetur.playing {width:min(97vw,90rem);background:#050b22}
+.kanetur.playing header {background:#11352d;border-bottom:1px solid #ae7545;padding:.55rem .85rem;min-height:3.4rem}
+.kanetur.playing h2 {margin-right:4rem;font-size:clamp(1.05rem,3vw,1.35rem)}
+.kanetur iframe {display:block;width:100%;height:min(54.5vw,50.625rem,calc(96dvh - 3.6rem));border:0}
+@media (max-aspect-ratio: 1/1) {
+  .kanetur iframe {height:min(117vw,calc(96dvh - 3.6rem))}
+}
+@media (max-width:430px) {
+  .kanetur .intro {padding-top:3rem}
+  .kanetur .intro h2 {font-size:6.5vw}
+  .kanetur .intro p {font-size:4.55vw}
+}
